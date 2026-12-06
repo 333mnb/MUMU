@@ -10,7 +10,11 @@ import {
 import { CATEGORIES } from "../../utils/catalog";
 import { hapticSuccess } from "../../utils/haptics";
 import { pickImages, type ImageSource } from "../../utils/image";
-import { writeNfcTag } from "../../utils/nfc";
+import {
+  estimateNdefMessageBytes,
+  NTAG213_CAPACITY_BYTES,
+  writeNfcTag
+} from "../../utils/nfc";
 
 function messageOf(error: unknown): string {
   return error instanceof Error ? error.message : "操作没有完成，请稍后重试";
@@ -188,7 +192,19 @@ Page({
         );
       }
 
-      this.setData({ progress: "请将空白 NDEF 标签贴近手机背部，写入前请勿移开" });
+      // 先把要写入的字节数显示出来：NTAG213 只有 137 字节，容量不足是写入失败
+      // 最常见也最容易被忽略的原因，用户可以直接和自己的标签参数核对。
+      const sizeBytes = estimateNdefMessageBytes({
+        scheme: payload.scheme,
+        aarPackage: payload.aarPackage
+      });
+      const capacityNote =
+        sizeBytes > NTAG213_CAPACITY_BYTES
+          ? `，已超过 NTAG213 的 ${NTAG213_CAPACITY_BYTES} 字节容量，建议换 NTAG215/216`
+          : "";
+      this.setData({
+        progress: `请将空白 NDEF 标签贴近手机背部，本条数据约 ${sizeBytes} 字节${capacityNote}`
+      });
       await writeNfcTag({ scheme: payload.scheme, aarPackage: payload.aarPackage });
       this.setData({ progress: "写入成功，正在确认标签状态…" });
       await confirmNfcWrite(this.data.assetId, payload.token);
