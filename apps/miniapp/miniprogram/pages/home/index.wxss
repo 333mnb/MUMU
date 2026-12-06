@@ -1,0 +1,686 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 28rpx 32rpx 150rpx;
+  border-bottom: 4rpx solid var(--academy-gold);
+  background: linear-gradient(155deg, #660874 0%, #4e065a 58%, #340740 100%);
+  color: #ffffff;
+}
+
+.hero__ripple {
+  position: absolute;
+  right: -160rpx;
+  bottom: -200rpx;
+  width: 480rpx;
+  height: 480rpx;
+  border: 2rpx solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 36rpx rgba(255, 255, 255, 0.05),
+    0 0 0 76rpx rgba(169, 124, 62, 0.08);
+  pointer-events: none;
+}
+
+/* 品牌区的一次性入场。这是整个小程序里**唯一**一处纯粹的「到达感」动效，
+   放在这里而不是列表项，理由是：列表项每次刷新都会重新入场，而失物招领是
+   「读」的界面，内容不断挪动会直接伤害可读性 —— 那属于宁可不动的一类。
+   而校徽代表这个小程序的身份，启动时到达一次是恰当的欢迎，不是干扰。
+
+   420ms 超过常规 UI 的 300ms 上限，是有意的：这条曲线前段走得快、后段极慢，
+   实际观感比 200ms 的线性位移更短促；它也是一次性的，不会反复打断用户。
+
+   0.94 起步而不是 scale(0)：现实里没有东西是从「无」出现的，从 0 放大
+   会读成「凭空冒出来」。 */
+.hero__brand {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  animation: hero-arrive var(--dur-enter) var(--ease-out) both;
+}
+
+@keyframes hero-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(14rpx) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hero__seal {
+  display: flex;
+  width: 84rpx;
+  height: 84rpx;
+  padding: 6rpx;
+  align-items: center;
+  justify-content: center;
+  border: 2rpx solid rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 6rpx 18rpx rgba(28, 6, 37, 0.25);
+  flex: none;
+}
+
+.hero__seal-img {
+  width: 100%;
+  height: 100%;
+}
+
+.hero__brand-text {
+  min-width: 0;
+}
+
+.hero__name,
+.hero__subname {
+  display: block;
+}
+
+.hero__name {
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 40rpx;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+}
+
+.hero__subname {
+  margin-top: 6rpx;
+  color: rgba(242, 232, 247, 0.88);
+  font-size: 20rpx;
+  letter-spacing: 0.06em;
+}
+
+.hero__tag {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  min-height: 46rpx;
+  align-items: center;
+  margin-top: 38rpx;
+  padding: 4rpx 18rpx;
+  border: 1.5rpx solid rgba(247, 235, 215, 0.45);
+  border-radius: 999rpx;
+  color: #f9e6c4;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 20rpx;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.hero__title {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  max-width: 560rpx;
+  margin-top: 22rpx;
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 54rpx;
+  font-weight: 700;
+  line-height: 1.18;
+  flex-direction: column;
+}
+
+.hero__title-accent {
+  color: #f8dfa9;
+}
+
+.hero__copy {
+  position: relative;
+  z-index: 1;
+  display: block;
+  max-width: 470rpx;
+  margin-top: 18rpx;
+  color: rgba(242, 232, 247, 0.88);
+  font-size: 23rpx;
+  line-height: 1.75;
+}
+
+.hero__cta,
+button.hero__cta {
+  position: relative;
+  z-index: 2;
+  width: 300rpx;
+  margin-top: 28rpx;
+  border: 2rpx solid rgba(248, 223, 169, 0.85);
+  border-radius: 14rpx;
+  color: #480554;
+  background: linear-gradient(135deg, #fffdf8, #f7ebd7);
+  box-shadow: 0 8rpx 22rpx rgba(24, 5, 32, 0.28);
+}
+
+.hero__mascot {
+  position: absolute;
+  z-index: 1;
+  right: -12rpx;
+  bottom: 72rpx;
+  width: 228rpx;
+  height: 236rpx;
+  filter: drop-shadow(0 14rpx 18rpx rgba(28, 6, 37, 0.28));
+}
+
+.home-content {
+  margin-top: -96rpx;
+}
+
+.search-card {
+  position: relative;
+  z-index: 2;
+  padding: 28rpx;
+}
+
+.search-card__label {
+  display: flex;
+  margin-bottom: 18rpx;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.search-card__label > text:last-child {
+  font-family: var(--font-display);
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.search-box {
+  display: grid;
+  overflow: hidden;
+  min-height: 88rpx;
+  border: 1.5rpx solid var(--line-strong);
+  border-radius: 14rpx;
+  background: #fcfaff;
+  grid-template-columns: 76rpx minmax(0, 1fr) 112rpx;
+}
+
+.search-box__glyph {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  border-right: 1rpx solid var(--line);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 34rpx;
+}
+
+.search-box__input {
+  height: 84rpx;
+  padding: 0 18rpx;
+}
+
+.search-box__submit,
+button.search-box__submit {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  padding: 0 10rpx;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0;
+  color: #ffffff;
+  background: var(--accent);
+  font-size: 25rpx;
+  font-weight: 700;
+}
+
+.search-actions {
+  display: flex;
+  margin-top: 16rpx;
+  justify-content: space-between;
+}
+
+.search-actions .button {
+  flex: 1;
+}
+
+.search-actions .button + .button {
+  margin-left: 14rpx;
+}
+
+.button--ai,
+button.button--ai {
+  border-color: rgba(176, 111, 29, 0.35);
+  color: var(--amber-ink);
+  background: linear-gradient(135deg, #fdf3e2, var(--amber-soft));
+}
+
+.type-tabs {
+  display: grid;
+  margin-top: 20rpx;
+  padding: 6rpx;
+  border: 1rpx solid var(--line);
+  border-radius: 14rpx;
+  background: var(--paper-deep);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6rpx;
+}
+
+.type-tab,
+button.type-tab {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: 70rpx;
+  padding: 0 8rpx;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10rpx;
+  color: var(--ink-soft);
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.type-tab.is-active,
+button.type-tab.is-active {
+  color: #ffffff;
+  background: var(--accent);
+  box-shadow: 0 4rpx 12rpx rgba(102, 8, 116, 0.22);
+}
+
+.landmark-strip {
+  margin-top: 20rpx;
+  padding-top: 18rpx;
+  border-top: 1rpx dashed var(--line);
+}
+
+.landmark-strip__label {
+  display: block;
+  margin-bottom: 10rpx;
+  color: var(--ink-soft);
+  font-size: 20rpx;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.landmark-chips {
+  display: flex;
+  flex-wrap: wrap;
+  margin: -6rpx 0 0 -10rpx;
+}
+
+.landmark-chip,
+button.landmark-chip {
+  display: inline-flex;
+  width: auto;
+  min-width: 0;
+  min-height: 52rpx;
+  margin: 6rpx 0 0 10rpx;
+  padding: 0 20rpx;
+  align-items: center;
+  justify-content: center;
+  border: 1rpx solid rgba(102, 8, 116, 0.2);
+  border-radius: 999rpx;
+  color: var(--ink-soft);
+  background: #f8f4fc;
+  font-size: 21rpx;
+  font-weight: 600;
+}
+
+.landmark-chip.is-active,
+button.landmark-chip.is-active {
+  border-color: var(--accent);
+  color: #ffffff;
+  background: var(--accent);
+}
+
+/* ------------------------------------------------------------------ */
+/* 附近筛选                                                            */
+/*                                                                     */
+/* 与上面的「清华地点」在语义上不同：那是按地名精确过滤，              */
+/* 这里是以地点为圆心按距离排序。视觉上用一条虚线分隔，免得用户        */
+/* 把两组芯片当成同一件事。                                            */
+/* ------------------------------------------------------------------ */
+
+.near-block {
+  margin-top: 20rpx;
+  padding-top: 18rpx;
+  border-top: 1rpx dashed var(--line);
+}
+
+.near-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+/* 让 label 的 margin-bottom 不参与 flex 对齐。 */
+.near-head .landmark-strip__label {
+  margin-bottom: 0;
+}
+
+.near-toggle {
+  display: inline-flex;
+  min-height: 56rpx;
+  padding: 0 22rpx;
+  align-items: center;
+  border: 1.5rpx solid var(--accent);
+  border-radius: 999rpx;
+  color: var(--accent-deep);
+  background: #ffffff;
+  font-size: 21rpx;
+  font-weight: 600;
+  gap: 10rpx;
+  transition: background-color var(--dur-state) var(--ease-out),
+    border-color var(--dur-state) var(--ease-out),
+    transform var(--dur-press) var(--ease-out);
+}
+
+/* 开启态用浅紫底 + 深紫字（8.49:1），而不是白字压浅紫（最低 3.08:1）。 */
+.near-toggle--on {
+  border-color: var(--accent-faint);
+  background: var(--accent-soft);
+}
+
+.near-toggle--press {
+  transform: scale(var(--press-scale));
+}
+
+.near-toggle--busy {
+  border-color: var(--accent-faint);
+  color: var(--accent-mid);
+  opacity: 0.6;
+}
+
+/*
+  状态点。
+  用一个小圆点表达「已定位」，比纯文字更快读懂 ——
+  开启态下它是实心的强调色，关闭态是空心的。
+*/
+.near-toggle__dot {
+  width: 12rpx;
+  height: 12rpx;
+  border: 2rpx solid var(--accent);
+  border-radius: 50%;
+  background: transparent;
+  transition: background-color var(--dur-state) var(--ease-out);
+}
+
+.near-toggle--on .near-toggle__dot {
+  background: var(--accent);
+}
+
+.landmark-chips--near {
+  margin-top: 4rpx;
+}
+
+.near-hint {
+  display: flex;
+  margin-top: 14rpx;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--ink-soft);
+  font-size: 21rpx;
+  gap: 16rpx;
+}
+
+.near-hint__toggle {
+  flex-shrink: 0;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* ------------------------------------------------------------------ */
+/* 地图面板                                                            */
+/* ------------------------------------------------------------------ */
+
+.map-panel {
+  margin-top: 22rpx;
+  padding: 20rpx;
+  border: 1.5rpx solid var(--line);
+  border-radius: 18rpx;
+  background: var(--paper-raised);
+}
+
+.map-panel__head {
+  display: flex;
+  margin-bottom: 14rpx;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12rpx;
+}
+
+.map-panel__scope {
+  color: var(--ink);
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.map-panel__count {
+  color: var(--ink-soft);
+  font-size: 20rpx;
+}
+
+/*
+  <map> 是原生组件，高度必须有明确的值 —— 用 auto 会塌成 0。
+  560rpx 约合 280px，在一屏内既看得清也不会把列表挤下去。
+*/
+.home-map {
+  width: 100%;
+  height: 560rpx;
+  overflow: hidden;
+  border-radius: 12rpx;
+}
+
+.map-panel__hint {
+  display: block;
+  margin-top: 12rpx;
+  color: var(--ink-soft);
+  font-size: 20rpx;
+  text-align: center;
+}
+
+.filter-panel {
+  margin-top: 24rpx;
+  padding-top: 24rpx;
+  border-top: 1rpx dashed var(--line-strong);
+}
+
+.filter-row,
+.date-grid {
+  display: grid;
+  margin-bottom: 18rpx;
+  grid-template-columns: 1fr 1fr;
+  gap: 16rpx;
+}
+
+.filter-row {
+  grid-template-columns: 1fr;
+}
+
+.filter-control {
+  display: flex;
+  min-height: 84rpx;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 20rpx;
+  border: 2rpx solid var(--line-strong);
+  border-radius: 8rpx;
+  background: #fbf8ff;
+  font-size: 23rpx;
+}
+
+/* 间距用 margin 兜底：flex gap 在旧 Android WebView 上会被忽略 */
+.filter-control > text:last-child {
+  margin-left: 12rpx;
+}
+
+.filter-control__label {
+  color: var(--ink-soft);
+}
+
+.filter-input {
+  margin-bottom: 18rpx;
+}
+
+.filter-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16rpx;
+}
+
+.result-heading {
+  display: flex;
+  margin: 58rpx 0 24rpx;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.result-heading .section-title {
+  display: block;
+  margin-top: 6rpx;
+}
+
+.result-meta {
+  display: flex;
+  align-items: flex-end;
+  color: var(--ink-soft);
+  flex-direction: column;
+  font-size: 19rpx;
+  white-space: nowrap;
+}
+
+.ai-notice {
+  margin-bottom: 20rpx;
+}
+
+.loading-state {
+  display: flex;
+  min-height: 280rpx;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-soft);
+  flex-direction: column;
+  font-size: 23rpx;
+  gap: 20rpx;
+}
+
+.loading-state__mark {
+  width: 46rpx;
+  height: 46rpx;
+  border: 5rpx solid var(--accent-soft);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: turn 0.9s linear infinite;
+}
+
+/* 提示条与空态是 `wx:if` 挂上去的，原来会「啪」地占位并把下面的列表整体推走。
+   加一次极短的入场把这次跳变接住 —— 目的只是「防止一次突兀的变化」，不是
+   要让提示条本身成为表演。所以位移只有 8rpx、时长 200ms 档：能感知到「它来了」，
+   但不会让人等它。
+   
+   这里用 @keyframes 而不是 transition，因为元素是被插入的，没有「前一个值」
+   可供过渡。 */
+.notice,
+.empty-state {
+  animation: soft-rise var(--dur-state) var(--ease-out) both;
+}
+
+@keyframes soft-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.empty-state__title {
+  display: block;
+  margin-bottom: 10rpx;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.item-list {
+  padding-bottom: 16rpx;
+}
+
+/* ---------------- 地图入口 ---------------- */
+
+/*
+ * 常驻的地图入口。
+ *
+ * 做成整条可点的卡片而不是一个文字链接：地图是这次的核心可视化，
+ * 入口要有分量。之前它藏在「附近」模式的展开按钮里，等于没有。
+ */
+.map-entry,
+button.map-entry {
+  display: flex;
+  width: 100%;
+  margin: 0 0 24rpx;
+  padding: 24rpx 28rpx;
+  align-items: center;
+  gap: 20rpx;
+  border-radius: 28rpx;
+  border: 2rpx solid var(--line);
+  background: var(--paper-raised);
+  text-align: left;
+  transition: transform var(--dur-press) var(--ease-out),
+    background var(--dur-state) var(--ease-out);
+}
+
+/* 按压缩放走统一的 --press-scale，与其它可点元素一致。 */
+.map-entry.is-pressed {
+  transform: scale(var(--press-scale));
+  background: var(--accent-soft);
+}
+
+.map-entry__pin {
+  flex-shrink: 0;
+  display: flex;
+  width: 56rpx;
+  height: 68rpx;
+  align-items: center;
+  justify-content: center;
+}
+
+.map-entry__pin-img {
+  width: 43rpx;
+  height: 55rpx;
+}
+
+.map-entry__text {
+  flex: 1;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.map-entry__title {
+  font-family: var(--font-display);
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.map-entry__sub {
+  font-size: 22rpx;
+  color: var(--ink-soft);
+}
+
+.map-entry__arrow {
+  flex-shrink: 0;
+  font-size: 40rpx;
+  line-height: 1;
+  color: var(--line-strong);
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}

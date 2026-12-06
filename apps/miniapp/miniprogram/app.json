@@ -1,0 +1,39 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/map/index",
+    "pages/publish/index",
+    "pages/detail/index",
+    "pages/me/index",
+    "pages/edit/index",
+    "pages/nfc/index",
+    "pages/nfc-edit/index"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#660874",
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "宝贝回家 · 水木书院",
+    "backgroundColor": "#f7f4fb",
+    "backgroundTextStyle": "dark"
+  },
+  "permission": {
+    "scope.camera": {
+      "desc": "用于拍摄失物或招领物品照片，补充公开线索"
+    },
+    "scope.userLocation": {
+      "desc": "用于在地图上标记遗失或拾获地点，并为你匹配附近的失物招领信息"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation",
+    "chooseLocation"
+  ],
+  "networkTimeout": {
+    "request": 15000,
+    "uploadFile": 30000
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "__usePrivacyCheck__": true
+}

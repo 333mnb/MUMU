@@ -1,0 +1,247 @@
+<view class="page-wrap">
+  <view class="publish-hero">
+    <text class="eyebrow">发布公开线索</text>
+    <text class="publish-hero__title">{{nfcAsset ? '你拾到了一件 NFC 物品' : '把线索写清楚，让回应更快'}}</text>
+    <text class="publish-hero__copy">
+      {{nfcAsset
+        ? '物品资料已由标签自动带入。请补充拾获地点、时间与你的联系方式，物主可在物品管理中看到这条招领。'
+        : '联系方式不会出现在公开列表；只有发布者在自己的记录中查看申请人信息。'}}
+    </text>
+  </view>
+
+  <view class="shell publish-content">
+    <view wx:if="{{nfcLoading}}" class="nfc-resolve-card">正在读取 NFC 标签与物品资料…</view>
+    <view wx:if="{{nfcPreview}}" class="notice nfc-preview-notice">
+      物主预览模式：这里展示拾获者看到的页面，测试发布请换另一微信账号。
+    </view>
+    <view wx:if="{{nfcAsset}}" class="nfc-asset-card">
+      <image wx:if="{{nfcAsset.imageUrl}}" src="{{nfcAsset.imageUrl}}" mode="aspectFill" />
+      <view class="nfc-asset-card__body">
+        <text class="nfc-asset-card__eyebrow">NFC 已识别 · {{nfcAsset.category}}</text>
+        <text class="nfc-asset-card__name">{{nfcAsset.name}}</text>
+        <text class="nfc-asset-card__description">{{nfcAsset.description}}</text>
+      </view>
+    </view>
+
+    <view class="publish-card card">
+      <view wx:if="{{!nfcAsset}}" class="field">
+        <text class="field__label">信息类型</text>
+        <view class="type-choice">
+          <button
+            class="type-choice__item {{type === 'lost' ? 'is-selected' : ''}}"
+            data-type="lost"
+            bindtap="selectType"
+            hover-class="is-pressed">
+            <text class="type-choice__glyph">寻</text>
+            <text>我丢了东西</text>
+          </button>
+          <button
+            class="type-choice__item {{type === 'found' ? 'is-selected' : ''}}"
+            data-type="found"
+            bindtap="selectType"
+            hover-class="is-pressed">
+            <text class="type-choice__glyph">招</text>
+            <text>我拾到了东西</text>
+          </button>
+        </view>
+      </view>
+
+      <view class="field">
+        <text class="field__label">物品名称</text>
+        <input
+          class="control"
+          value="{{title}}"
+          maxlength="80"
+          placeholder="例如：深绿色卡包、白色无线耳机"
+          placeholder-class="placeholder"
+          disabled="{{nfcAsset !== null}}"
+          bindinput="onTitleInput"
+        />
+      </view>
+
+      <view class="field">
+        <text class="field__label">物品类别</text>
+        <picker
+          mode="selector"
+          range="{{categories}}"
+          value="{{categoryIndex}}"
+          disabled="{{nfcAsset !== null}}"
+          bindchange="onCategoryChange"
+        >
+          <view class="control picker-control">
+            <text>{{categories[categoryIndex]}}</text>
+            <text class="picker-control__arrow">选择</text>
+          </view>
+        </picker>
+      </view>
+
+      <view class="field">
+        <text class="field__label">{{type === 'lost' ? '遗失地点' : '拾获地点'}}</text>
+        <input
+          class="control"
+          value="{{location}}"
+          maxlength="100"
+          placeholder="例如：一教 A 座二层自习区"
+          placeholder-class="placeholder"
+          bindinput="onLocationInput"
+        />
+
+        <!--
+          地图选点是**可选**的，不是必填。用一张并列的卡片而不是把按钮
+          塞进输入框，是为了让「不标位置也能发布」一眼可见 ——
+          不想授权位置的用户不该被挡住。
+        -->
+        <view class="map-pick {{latitude === null ? '' : 'map-pick--on'}}">
+          <view class="map-pick__body">
+            <text class="map-pick__title">
+              {{latitude === null ? '在地图上标出位置' : '已在图上标出位置'}}
+            </text>
+            <text class="map-pick__hint">
+              {{latitude === null
+                ? '标出位置后，寻物的人能看到距离并匹配附近线索'
+                : (pickedAddress || '已记录坐标')}}
+            </text>
+          </view>
+          <view class="map-pick__actions">
+            <view
+              class="map-pick__btn {{locating ? 'map-pick__btn--busy' : ''}}"
+              hover-class="map-pick__btn--press"
+              hover-start-time="0"
+              hover-stay-time="120"
+              bindtap="chooseOnMap"
+            >
+              {{locating ? '定位中…' : (latitude === null ? '选点' : '重选')}}
+            </view>
+            <view
+              wx:if="{{latitude !== null}}"
+              class="map-pick__btn map-pick__btn--ghost"
+              hover-class="map-pick__btn--press"
+              hover-start-time="0"
+              hover-stay-time="120"
+              bindtap="clearLocation"
+            >
+              清除
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="field">
+        <text class="field__label">{{type === 'lost' ? '遗失时间' : '拾获时间'}}</text>
+        <view class="date-grid">
+          <picker mode="date" value="{{occurredDate}}" bindchange="onDateChange">
+            <view class="control picker-control">
+              <text>{{occurredDate}}</text>
+              <text class="picker-control__arrow">日期</text>
+            </view>
+          </picker>
+          <picker mode="time" value="{{occurredTime}}" bindchange="onTimeChange">
+            <view class="control picker-control">
+              <text>{{occurredTime}}</text>
+              <text class="picker-control__arrow">时间</text>
+            </view>
+          </picker>
+        </view>
+      </view>
+
+      <view class="field">
+        <text class="field__label">{{nfcAsset ? '拾获者补充' : '公开物品特征'}}</text>
+        <textarea
+          class="control control--textarea"
+          value="{{description}}"
+          maxlength="1000"
+          placeholder="{{nfcAsset ? '补充你看到的物品状态、明显特征或交接线索。上方物主公开特征会自动并入招领信息。' : '描述颜色、外观、夹层物品等能帮助辨认的线索。不要填写完整证件号码。'}}"
+          placeholder-class="placeholder"
+          bindinput="onDescriptionInput"
+        />
+        <text class="field__hint">{{description.length}} / 1000</text>
+      </view>
+
+      <view class="field">
+        <text class="field__label">联系方式</text>
+        <input
+          class="control"
+          value="{{contactOwner}}"
+          maxlength="100"
+          placeholder="手机号、微信号或其他联系渠道"
+          placeholder-class="placeholder"
+          bindinput="onContactInput"
+        />
+        <text class="field__hint">
+          联系方式不进入公开列表，仅用于发布者处理联系申请。
+        </text>
+      </view>
+
+      <view class="field">
+        <text class="field__label">参考图片（最多 3 张，可选）</text>
+        <view class="photo-grid">
+          <view
+            wx:for="{{images}}"
+            wx:key="*this"
+            class="photo-item"
+          >
+            <image
+              class="photo-item__image"
+              src="{{item}}"
+              mode="aspectFill"
+              data-src="{{item}}"
+              bindtap="previewImage"
+            />
+            <button
+              class="photo-item__remove"
+              data-index="{{index}}"
+              bindtap="removeImage"
+              aria-label="移除图片"
+              hover-class="is-pressed">
+              ×
+            </button>
+          </view>
+
+          <view wx:if="{{images.length < maxImages}}" class="photo-actions">
+            <button
+              class="photo-action"
+              data-source="camera"
+              bindtap="addImages"
+              hover-class="is-pressed">
+              <text class="photo-action__glyph">拍</text>
+              <text>拍照</text>
+            </button>
+            <button
+              class="photo-action"
+              data-source="album"
+              bindtap="addImages"
+              hover-class="is-pressed">
+              <text class="photo-action__glyph">册</text>
+              <text>相册</text>
+            </button>
+          </view>
+        </view>
+        <text class="field__hint">
+          图片用于补充公开线索，不代表系统已核验物品归属。
+        </text>
+      </view>
+
+      <view wx:if="{{error}}" class="notice notice--error">{{error}}</view>
+      <view wx:if="{{progress}}" class="publish-progress">{{progress}}</view>
+
+      <button
+        class="button button--primary submit-button"
+        loading="{{submitting}}"
+        disabled="{{submitting || nfcLoading}}"
+        bindtap="submit"
+        hover-class="is-pressed">
+        {{submitting ? '正在发布…' : (nfcAsset ? '发布 NFC 招领信息' : '发布公开信息')}}
+      </button>
+    </view>
+
+    <view class="notice publish-boundary">
+      <text class="publish-boundary__title">发布前请确认</text>
+      <text>
+        系统只集中展示线索。请勿上传完整身份证号、银行卡号等敏感信息；双方线下联系时仍需自行核验。
+      </text>
+    </view>
+  </view>
+
+  <app-tabbar active="publish" />
+  <privacy-gate />
+</view>

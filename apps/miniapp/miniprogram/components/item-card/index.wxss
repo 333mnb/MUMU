@@ -1,0 +1,197 @@
+.item-card {
+  display: grid;
+  overflow: hidden;
+  width: 100%;
+  margin-bottom: 24rpx;
+  border: 1.5rpx solid rgba(102, 8, 116, 0.14);
+  border-radius: 22rpx;
+  background: var(--paper-raised);
+  box-shadow: 0 6rpx 22rpx rgba(72, 5, 84, 0.07);
+  grid-template-columns: 96rpx minmax(0, 1fr);
+}
+
+.item-card--lost {
+  border-left: 8rpx solid var(--amber);
+}
+
+.item-card--found {
+  border-left: 8rpx solid var(--accent);
+}
+
+.item-card__stub {
+  display: flex;
+  padding: 24rpx 10rpx;
+  border-right: 1.5rpx dashed rgba(102, 8, 116, 0.2);
+  align-items: center;
+  background: linear-gradient(180deg, #fbf0db 0%, var(--amber-soft) 100%);
+  color: var(--amber-ink);
+  flex-direction: column;
+}
+
+.item-card--found .item-card__stub {
+  background: linear-gradient(180deg, #f8f1fc 0%, var(--accent-soft) 100%);
+  color: var(--accent-deep);
+}
+
+.item-card__glyph {
+  font-family: var(--font-display);
+  font-size: 50rpx;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.item-card__type {
+  margin-top: 14rpx;
+  color: var(--ink-soft);
+  font-size: 20rpx;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  writing-mode: vertical-rl;
+}
+
+.item-card__body {
+  min-width: 0;
+  padding: 24rpx;
+}
+
+.item-card__meta,
+.item-card__footer,
+.item-card__reason {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.item-card__meta {
+  margin-bottom: 12rpx;
+  color: var(--ink-soft);
+  font-size: 20rpx;
+}
+
+.status-chip {
+  padding: 4rpx 12rpx;
+  border: 1rpx solid currentColor;
+  border-radius: 999rpx;
+  font-size: 18rpx;
+  font-weight: 700;
+}
+
+.status--open {
+  color: var(--success);
+  background: var(--success-soft);
+}
+
+.status--contacted {
+  color: var(--amber-ink);
+  background: #fff1d9;
+}
+
+.status--closed {
+  color: var(--ink-soft);
+  background: #ece7ef;
+}
+
+.item-card__image {
+  width: 100%;
+  height: 220rpx;
+  margin-bottom: 18rpx;
+  border: 1rpx solid var(--line);
+  border-radius: 6rpx;
+}
+
+.item-card__title {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 34rpx;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.item-card__description {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: 12rpx;
+  color: #4c3e5b;
+  font-size: 23rpx;
+  line-height: 1.65;
+  text-overflow: ellipsis;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.item-card__reason {
+  margin-top: 16rpx;
+  padding: 12rpx 14rpx;
+  border-left: 5rpx solid var(--amber);
+  color: var(--amber-ink);
+  background: #fff1d9;
+  font-size: 20rpx;
+  line-height: 1.5;
+}
+
+.item-card__footer {
+  margin-top: 18rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid var(--line);
+  color: var(--ink-soft);
+  font-size: 20rpx;
+}
+
+/*
+  地点与定位标记。
+  `min-width: 0` 是必要的：flex 子项默认 `min-width: auto`，
+  里面的长地名会把整个 footer 撑开、挤掉右侧的时间与距离。
+*/
+.item-card__place {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  flex: 1;
+  gap: 8rpx;
+}
+
+.item-card__location {
+  overflow: hidden;
+  flex: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/*
+  定位标记用菱形小点，比 emoji 更可控，也不受字体差异影响。
+  `line-height: 1` 会让字形的实际高度略超出盒子（截图测量里是 1px），
+  所以给一个明确的高度并居中，避免在紧排的 footer 里被裁掉。
+*/
+.item-card__pin {
+  display: flex;
+  width: 16rpx;
+  height: 20rpx;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  font-size: 16rpx;
+  line-height: 1;
+}
+
+.item-card__aside {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 12rpx;
+}
+
+/*
+  距离标签。
+  用浅紫底 + 深紫字，而不是实心强调色 —— 同一屏里十几张卡片若都用
+  实心色，会把真正需要跳出来的状态色（如「已关闭」）淹没。
+*/
+.item-card__distance {
+  padding: 2rpx 12rpx;
+  border-radius: 999rpx;
+  color: var(--accent-deep);
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+

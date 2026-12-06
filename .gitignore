@@ -1,0 +1,28 @@
+node_modules/
+dist/
+apps/api/data/
+apps/api/uploads/
+# 本机开发用的 MariaDB（免安装 ZIP 版 + 数据目录），由 `npm run db:setup` 生成。
+# 体积大且含本机数据，绝不入库。
+.devtools/
+# 根目录下的 data/ 是「从仓库根启动 API」时会生成的另一个数据库。
+# 正式流程（npm run dev / npm run serve）以 apps/api 为工作目录，用的是
+# apps/api/data/，这里一并忽略，避免误提交或再次误用空库。
+data/
+.env
+# 真机调试用的本地 API 地址（由 `npm run miniapp:lan` 生成，含本机局域网 IP）
+apps/miniapp/miniprogram/config.local.ts
+*.log
+project.private.config.json
+evidence/browser-qa/
+evidence/render-review/
+# 云托管代码包产物（npm run pack:cloudrun 生成），每次内容不同，不入库。
+dist-cloudrun/
+# 真机预览二维码与本机运行截图：含体验版入口，且每次不同，不该入库。
+# 它们目前是未跟踪文件，这条规则是为了防止 `git add .` 顺手把它们提交上去。
+preview-qr*
+wechat-runtime.png
+# 对比度自检的中间产物（由脚本生成，可随时重跑）。
+apps/miniapp/qa-contrast.json
+apps/miniapp/qa-contrast-tokens.json
+.DS_Store
